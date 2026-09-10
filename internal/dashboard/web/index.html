@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Network Operations Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">SANITIZED PUBLIC DEMO</p>
+      <h1>Home Network Operations Dashboard</h1>
+      <p id="safety" class="muted">Loading demo state…</p>
+    </header>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>WAN selector</h2>
+        <span id="provider" class="badge"></span>
+      </div>
+      <div id="wans" class="grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Protected services</h2>
+      <div id="services" class="grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Last action</h2>
+      <pre id="action">No action yet.</pre>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

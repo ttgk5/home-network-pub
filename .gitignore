@@ -1,0 +1,19 @@
+# local / generated
+.DS_Store
+*.log
+*.tmp
+bin/
+dist/
+coverage.out
+
+# secrets / live exports
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.backup
+*.export
+secrets/
+live-config/
