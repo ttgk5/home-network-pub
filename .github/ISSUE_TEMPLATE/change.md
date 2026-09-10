@@ -1,33 +1,33 @@
 ---
-name: Network change
-description: Home Networkのnon-trivial changeを調査・管理する
+name: ネットワーク変更
+description: 自宅ネットワークの無視できない変更を調査・管理する
 ---
 
-## Goal
+## 目的
 
 何を実現したいか。
 
-## Current evidence
+## 現在確認できていること
 
-- CONFIRMED:
-- UNKNOWN:
+- `CONFIRMED`（確認済み）:
+- `UNKNOWN`（不明）:
 
-## Constraints / invariants
+## 制約・維持すべき前提
 
 何を壊してはいけないか。
 
-## Scope
+## 対象範囲
 
-in scope / out of scopeを明示する。
+対象に含むもの／含まないものを明示する。
 
-## Risk / blast radius
+## リスク・影響範囲
 
-## Recovery path
+## 復旧経路
 
-## Rollback trigger / action
+## ロールバック条件・手順
 
-## Acceptance criteria
+## 完了条件
 
-- [ ] positive pathをvalidationした
-- [ ] protected boundaryにregressionがない
-- [ ] documentationを更新した
+- [ ] 正常系を検証した
+- [ ] 守るべき境界に悪影響がないことを確認した
+- [ ] 文書を更新した

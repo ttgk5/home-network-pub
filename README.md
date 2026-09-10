@@ -1,45 +1,45 @@
 # home-network
 
-自宅ネットワーク / Home Lab を、単なる設定ファイル置き場ではなく **architecture + operations + code** として管理する例です。
+自宅ネットワーク／ホームラボを、単なる設定ファイル置き場ではなく **アーキテクチャ・運用・コードをまとめて管理する対象** として扱う例です。
 
-この公開版は、実際に運用している private repository の考え方をベースにした **sanitized reference** です。実ホスト名、回線事業者、公開IP、ドメイン、認証情報、個人的な拠点名などはすべて一般化しています。
+この公開版は、実際に運用している非公開リポジトリの考え方をベースに、機微情報を除いて再構成した公開用リファレンスです。実ホスト名、回線事業者、公開IP、ドメイン、認証情報、個人的な拠点名などはすべて一般化しています。
 
 ## 何を見せたいリポジトリか
 
 ポイントは「AIにコードを書かせました」ではありません。
 
-この repository 自体を AI のコンテキストとして渡し、次のループに AI を入れています。
+このリポジトリ自体をAIのコンテキストとして渡し、次の作業ループにAIを入れています。
 
-1. GitHub Issue で目的・制約・完了条件を定義する
-2. AI が repository のコードと文書を読んで現状を調査する
-3. `CONFIRMED` / `PLANNED` / `UNKNOWN` を分ける
-4. blast radius と recovery path に応じて変更方法を決める
-5. branch / PR で実装、テスト、レビューを行う
-6. 必要なら AI が文書も実装に追従させる
+1. GitHub Issueで目的・制約・完了条件を定義する
+2. AIがリポジトリのコードと文書を読んで現状を調査する
+3. `CONFIRMED`（確認済み）／`PLANNED`（計画済み）／`UNKNOWN`（不明）を分ける
+4. 影響範囲と復旧経路に応じて変更方法を決める
+5. ブランチ／PRで実装、テスト、レビューを行う
+6. 必要ならAIが文書も実装に追従させる
 7. 意図、承認、最終判断は人間が持つ
 
 つまり、**AIを一発回答の検索窓ではなく、仕事のループに追加する**ためのサンプルです。
 
-## Repository tour
+## リポジトリの見どころ
 
-- [`AGENTS.md`](AGENTS.md) — AI coding / operations agent に渡す基本ルール
+- [`AGENTS.md`](AGENTS.md) — AIコーディング／運用エージェントに渡す基本ルール
 - [`docs/ai-workflow.md`](docs/ai-workflow.md) — AIを実務ループに入れる考え方
 - [`docs/architecture/topology.md`](docs/architecture/topology.md) — サニタイズ済み構成図
 - [`docs/architecture/security-boundaries.md`](docs/architecture/security-boundaries.md) — 守るべき境界
-- [`docs/operations/change-policy.md`](docs/operations/change-policy.md) — 変更・rollbackの考え方
+- [`docs/operations/change-policy.md`](docs/operations/change-policy.md) — 変更とロールバックの考え方
 - [`cmd/operations-dashboard`](cmd/operations-dashboard) — 動くWAN運用ダッシュボードのデモ
-- [`examples/routeros`](examples/routeros) — 非本番のRouterOS例
+- [`examples/routeros`](examples/routeros) — 本番投入を想定しないRouterOS設定例
 
 ## 動かす
 
-Go 1.23+ を想定しています。
+Go 1.23以上を想定しています。
 
 ```bash
 go test ./...
 go run ./cmd/operations-dashboard
 ```
 
-`http://127.0.0.1:8080` を開くと、ISP-A / ISP-B の切替を模擬するダッシュボードが動きます。
+`http://127.0.0.1:8080` を開くと、ISP-A／ISP-Bの切り替えを模擬するダッシュボードが動きます。
 
 障害シナリオも指定できます。
 
@@ -48,38 +48,38 @@ DEMO_SCENARIO=fail-isp-a go run ./cmd/operations-dashboard
 DEMO_SCENARIO=fail-isp-b go run ./cmd/operations-dashboard
 ```
 
-デフォルトは mock provider です。**RouterOS や実環境には接続せず、設定変更も行いません。**
+デフォルトはモックプロバイダーです。**RouterOSや実環境には接続せず、設定変更も行いません。**
 
-## このrepoをAIに読ませてみる
+## このリポジトリをAIに読ませてみる
 
-コード片をチャットへ貼るより、repository 全体を coding agent に渡して、例えばこう聞きます。
+コード片をチャットへ貼るより、リポジトリ全体をコーディングエージェントに渡して、例えばこう聞きます。
 
 - 「このシステムを新しく参加したエンジニア向けに説明して」
-- 「事実、設計意図、不明点を分けて整理して」
-- 「Change Policy が防ごうとしている failure mode を列挙して」
-- 「Issue の完了条件と実装・テストにズレがないかレビューして」
-- 「Web API から任意の RouterOS command を実行できる経路がないか確認して」
+- 「確認できている事実、設計意図、不明点を分けて整理して」
+- 「変更ポリシーが防ごうとしている障害パターンを列挙して」
+- 「Issueの完了条件と実装・テストにズレがないかレビューして」
+- 「Web APIから任意のRouterOSコマンドを実行できる経路がないか確認して」
 - 「WANを3回線化するIssue案を作って。ただし実装はまだしないで」
 - 「この設計から、安全性を落とさず削れる複雑性を探して」
 
-**context、制約、実装、test、運用ルールを同じ場所に置く**ことで、AIは単発のプロンプトではなく「プロジェクト」を読めるようになります。
+**コンテキスト、制約、実装、テスト、運用ルールを同じ場所に置く**ことで、AIは単発のプロンプトではなく「プロジェクト」を読めるようになります。
 
 ## 公開版で消しているもの
 
-この repository には以下を保存しません。
+このリポジトリには以下を保存しません。
 
-- password / token / cookie / session / recovery code
-- private key / PSK / VPN peer material
-- live configuration export / backup
-- 実際の global IP address
+- パスワード／トークン／Cookie／セッション情報／リカバリーコード
+- 秘密鍵／PSK／VPNピアの認証材料
+- 実環境の設定エクスポート／バックアップ
+- 実際のグローバルIPアドレス
 - 実際の公開DNS名
 - 個人・家族・拠点を特定する名称
-- private環境の実ホスト名
+- 非公開環境の実ホスト名
 
-IPは RFC1918 または RFC 5737 の documentation range を使っています。
+IPアドレスはRFC 1918のプライベートアドレス、またはRFC 5737の文書用アドレスを使っています。
 
 ## 注意
 
-これは個人運用の Home Lab を題材にした reference です。企業標準や万能なネットワーク設計を意図したものではありません。
+これは個人運用のホームラボを題材にした参考例です。企業標準や万能なネットワーク設計を意図したものではありません。
 
 **考え方はコピーしても、設定はそのまま本番へ貼らないでください。**

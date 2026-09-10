@@ -1,107 +1,107 @@
-# Mission
+# 目的
 
-この repository は、公開用にサニタイズした Home Network architecture / operations の reference である。
-AI agent は調査、設計、実装、テスト、レビュー、文書化を支援できるが、目的、承認、最終判断は human owner が持つ。
+このリポジトリは、公開用にサニタイズした自宅ネットワーク／ホームラボのアーキテクチャと運用を示す参考例である。
+AIエージェントは調査、設計、実装、テスト、レビュー、文書化を支援できるが、目的設定、承認、最終判断は人間の所有者が持つ。
 
-# Source of Truth
+# 正本
 
-- work item: GitHub Issues
-- architecture / design / runbook: `docs/`
-- intended configuration artifact: repository
-- actual live state: 実際の device / server / cloud environment
+- 作業項目: GitHub Issues
+- アーキテクチャ／設計／手順書: `docs/`
+- あるべき設定成果物: このリポジトリ
+- 実際の稼働状態: 実機のルーター／サーバー／クラウド環境
 
-文書から live state を想像で補完しない。情報は必ず次を区別する。
+文書から実環境の状態を想像で補完しない。情報は必ず次を区別する。
 
-- `CONFIRMED`: current evidence がある
-- `PLANNED`: target state / design
-- `UNKNOWN`: evidence が不足または矛盾している
+- `CONFIRMED`: 現在の根拠により確認済み
+- `PLANNED`: 目標状態または設計として計画済み
+- `UNKNOWN`: 根拠不足または情報が矛盾していて不明
 
-# Core principles
+# 基本原則
 
-1. **Protect recovery before configuration.** 変更より先に復旧経路を確保する。
-2. **Prefer the smallest reversible change.** 観測可能で戻せる最小単位を優先する。
-3. **Live evidence beats imagined semantics.** runtime依存の挙動は静的推測より実機 evidence を重視する。
-4. **Documentation is an output, not progress itself.** 文書量を進捗の代理指標にしない。
-5. **Complexity must earn its keep.** 追加する仕組みには防ぐ failure mode が必要。
-6. **Unknown objects are protected.** 由来不明の既存objectを推測で変更しない。
-7. **Merge != Deploy.** repository merge と live apply は別行為。
+1. **変更より先に復旧手段を守る。** 設定変更より先に復旧経路を確保する。
+2. **最小で可逆な変更を優先する。** 観測できて元に戻せる最小単位で進める。
+3. **想像より実測を優先する。** 実行時の挙動が重要なものは、静的な推測より実機で得た根拠を重視する。
+4. **文書化は成果物であって、進捗そのものではない。** 文書量を安全性や進捗の代理指標にしない。
+5. **複雑さには理由が必要。** 追加する仕組みには、防ごうとしている具体的な障害パターンが必要である。
+6. **不明な既存要素は保護する。** 由来不明の既存オブジェクトを推測で変更しない。
+7. **マージと適用は別物。** リポジトリへのマージと実環境への設定反映は別の行為として扱う。
 
-# Public / secret boundary
+# 公開情報と秘密情報の境界
 
-credential、private key、PSK、password、token、cookie、session、recovery code、live backup / export を read / print / log / commit しない。
+認証情報、秘密鍵、PSK、パスワード、トークン、Cookie、セッション情報、リカバリーコード、実環境のバックアップや設定エクスポートを、読み取り・表示・記録・コミットしない。
 
 公開例では以下を使用する。
 
-- domain: `example.net`
-- internal address: RFC1918
-- public example address: RFC 5737
-- generic name: `isp-a`, `isp-b`, `core-router`, `hypervisor`, `vpn-gateway`
+- ドメイン: `example.net`
+- 内部アドレス: RFC 1918
+- 公開用の例示アドレス: RFC 5737
+- 一般化した名称: `isp-a`、`isp-b`、`core-router`、`hypervisor`、`vpn-gateway`
 
-実際の拠点名、家族に関するlabel、private hostname、real public endpointを追加しない。
+実際の拠点名、家族に関するラベル、非公開ホスト名、実際の公開接続先を追加しない。
 
-# Risk classes
+# リスク区分
 
-## LAB / EPHEMERAL
+## LAB / EPHEMERAL（検証・一時環境）
 
-local test、mock provider、disposable VM など。
+ローカルテスト、モックプロバイダー、使い捨てVMなど。
 
-必要条件: bounded scope、isolation、cleanup、result。
+必要条件: 範囲が限定されていること、隔離されていること、後始末できること、結果を確認できること。
 
-## HOME-LAB LIVE / RECOVERABLE
+## HOME-LAB LIVE / RECOVERABLE（稼働中・復旧可能）
 
-owner管理下の router / server に対する限定的で可逆な変更。独立した recovery path があるもの。
+所有者管理下のルーターやサーバーに対する、限定的で可逆な変更。変更対象とは独立した復旧経路があるもの。
 
-必要条件: exact target、current-state check、recovery path、rollback trigger、human approval、validation。
+必要条件: 正確な対象、現状確認、復旧経路、ロールバック条件、人間による承認、変更後確認。
 
-## PROTECTED / HIGH IMPACT
+## PROTECTED / HIGH IMPACT（保護対象・高影響）
 
-public exposure、recovery不確実、irreversible operation、security boundary変更、owner外影響など。
+公開範囲の変更、復旧性が不明な変更、不可逆操作、セキュリティ境界の変更、所有者以外へ影響する変更など。
 
-必要条件: 必要に応じた independent review、evidence付きpreflight、exact rollback、validation plan、operation-specific human approval。
+必要条件: 必要に応じた独立レビュー、根拠付きの事前確認、正確なロールバック、検証計画、操作単位の人間承認。
 
-# Execution model
+# 実行モデル
 
-boundedな変更では次の流れを使う。
+範囲を限定できる変更では、次の流れを基本とする。
 
-`investigate -> propose -> implement -> test -> present plan -> human approval -> apply -> observe -> validate -> document`
+`調査 -> 提案 -> 実装 -> テスト -> 計画提示 -> 人間承認 -> 適用 -> 観測 -> 検証 -> 文書化`
 
-儀式のためのプロセスは増やさない。一方、具体的 failure mode を防ぐ control は省略しない。
+儀式のためだけに工程を増やさない。一方、具体的な障害パターンを防ぐために必要な制御は省略しない。
 
-# STOP conditions
+# 停止条件
 
-次では mutation を止める。
+次の場合は設定変更を止める。
 
-- management / recovery path が使えない
-- scope / blast radius が大きく変わった
-- secret exposure が必要になった
-- 想定外の irreversible step が必要
-- UNKNOWN object を変更しないと進めない
-- current state が曖昧でmutationの作用を説明できない
-- rollback が失敗した
-- approved intent と実際の mutation が一致しない
+- 管理経路または復旧経路が使えない
+- 対象範囲または影響範囲が大きく変わった
+- 秘密情報の露出が必要になった
+- 想定外の不可逆操作が必要になった
+- `UNKNOWN` の既存オブジェクトを変更しないと進めない
+- 現状が曖昧で、次の変更が何を起こすか説明できない
+- ロールバックに失敗した
+- 承認された意図と実際の変更内容が一致しない
 
-# Review behavior
+# レビュー方針
 
-レビューは「なんとなく不安」ではなく具体的 failure mode を探す。
+レビューでは「なんとなく不安」ではなく、具体的な障害パターンを探す。
 
-finding例:
+指摘は必要に応じて次の分類を使う。
 
-- `BLOCKER`
-- `LIVE VALIDATION`
-- `LAB VALIDATION`
-- `ACCEPTED RESIDUAL RISK`
-- `DOCUMENTATION DEBT`
+- `BLOCKER`: 実行前に解消が必要
+- `LIVE VALIDATION`: 実環境で確認すべき事項
+- `LAB VALIDATION`: 検証環境で確認すべき事項
+- `ACCEPTED RESIDUAL RISK`: 明示的に受容した残存リスク
+- `DOCUMENTATION DEBT`: 文書化上の不足
 
-# Git workflow
+# Git運用
 
-non-trivial work は以下を基本とする。
+大きくない変更でも、無視できない内容なら以下を基本とする。
 
 1. 既存Issueを確認し、必要ならIssueを作る
-2. relevant code / docs を読んでから実装案を出す
-3. feature branchを使う
-4. Issue scope外へ変更を広げない
-5. test、diff、statusを確認する
-6. secret / live identifier をscanする
-7. PRに intent、risk、validation、rollback を必要な範囲で書く
-8. human review 後にmergeする
-9. deployは別途承認されたactionとして扱う
+2. 関連するコードと文書を読んでから実装案を出す
+3. 作業用ブランチを使う
+4. Issueの対象範囲を超えて変更を広げない
+5. テスト、差分、状態を確認する
+6. 秘密情報や実環境固有の識別子が混入していないか確認する
+7. PRに意図、リスク、検証内容、ロールバック方法を必要な範囲で書く
+8. 人間のレビュー後にマージする
+9. 実環境への適用は、別途承認された操作として扱う

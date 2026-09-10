@@ -1,5 +1,6 @@
-# RouterOS examples
+# RouterOS設定例
 
-These files are intentionally non-production examples.
+このディレクトリのファイルは、意図的に本番投入を想定しない例として作成しています。
 
-They contain no credentials, public endpoints, real interface names, or live identifiers. Treat them as discussion material for code review / AI review, not as paste-ready configuration.
+認証情報、実際の公開接続先、実インターフェース名、実環境固有の識別子は含めていません。
+そのまま貼り付けて使う設定ではなく、コードレビューやAIレビューの題材として扱ってください。

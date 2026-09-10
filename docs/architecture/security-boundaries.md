@@ -1,23 +1,23 @@
-# Security boundaries
+# セキュリティ境界
 
-## Protected invariants
+## 維持すべき前提
 
-Issueが明示的に変更しない限り、次を維持する。
+Issueで明示的に変更対象としない限り、次を維持します。
 
-- public ingress は deny-by-default
-- router management をInternetへ直接公開しない
-- VPN-only LAN は通常WANへ黙ってfallbackしない
-- remote management はauthenticated VPN pathを使う
-- dashboardからarbitrary device commandを実行できない
-- secretをGitへ保存しない
-- UNKNOWNな既存objectを都合よく変更しない
+- 外部からの着信通信は原則拒否とする
+- ルーターの管理機能をインターネットへ直接公開しない
+- VPN専用LANは、VPN経路が使えないときに通常WANへ黙って迂回しない
+- リモート管理には認証済みVPN経路を使う
+- ダッシュボードから任意の機器コマンドを実行できないようにする
+- 秘密情報をGitへ保存しない
+- `UNKNOWN` の既存オブジェクトを都合よく変更しない
 
-## Dashboard boundary
+## ダッシュボードの境界
 
-デモdashboardは狭い `WanSelector` interface のみを使う。
-Web layerが要求できるのは列挙済みの2つのWAN targetだけである。
+デモ用ダッシュボードは、機能を絞った `WanSelector` インターフェースだけを使用します。
+Web層から要求できるのは、あらかじめ列挙した2つのWAN接続先だけです。
 
-RouterOS command、route expression、filename、shell inputなどの任意文字列は受け付けない。
-public demoではproduction adapter自体をdisabledにしている。
+RouterOSコマンド、経路設定式、ファイル名、シェル入力などの任意文字列は受け付けません。
+公開デモでは、実環境へ接続するアダプター自体を無効化しています。
 
-UIが必要とする最小operationだけを公開し、underlying device command surfaceをそのまま公開しないための境界である。
+画面が必要とする最小限の操作だけを公開し、機器が持つコマンド実行面をそのまま外へ見せないための境界です。

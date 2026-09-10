@@ -1,35 +1,35 @@
-# Sanitized topology
+# 公開用ネットワーク構成
 
-Status: `PLANNED / DEMO`
+状態: `PLANNED / DEMO`（計画・デモ）
 
-The diagram intentionally uses generic names and documentation-only addressing.
+この図では、実環境を特定できないように一般化した名称と文書用のアドレスだけを使用しています。
 
 ```mermaid
 flowchart LR
-    A[ISP-A] --> R[core-router]
+    A[ISP-A] --> R[コアルーター]
     B[ISP-B] --> R
-    R --> L[Main LAN\n192.168.10.0/24]
-    R --> V[VPN-only LAN\n192.168.20.0/24]
-    L --> H[hypervisor\n192.168.10.20]
-    L --> W[workstation\n192.168.10.30]
-    V --> G[vpn-gateway\n10.20.0.1]
-    G --> C[cloud egress\n198.51.100.10]
-    R -. WireGuard .-> M[road-warrior client]
+    R --> L[メインLAN\n192.168.10.0/24]
+    R --> V[VPN専用LAN\n192.168.20.0/24]
+    L --> H[仮想化ホスト\n192.168.10.20]
+    L --> W[作業端末\n192.168.10.30]
+    V --> G[VPNゲートウェイ\n10.20.0.1]
+    G --> C[クラウド経由の外向き通信\n198.51.100.10]
+    R -. WireGuard .-> M[リモート接続クライアント]
 ```
 
-## Design intent
+## 設計意図
 
-- `core-router` terminates two WANs.
-- Main LAN uses ordinary local Internet egress.
-- VPN-only LAN is modeled as fail-closed: its traffic is allowed only through the VPN path.
-- Remote administration uses an authenticated VPN path rather than direct management exposure.
-- The operations dashboard is not a general-purpose router shell.
+- コアルーターで2本のWAN回線を収容する。
+- メインLANは通常のインターネット接続を使用する。
+- VPN専用LANはフェイルクローズとして扱い、VPN経路が使えない場合に通常WANへ自動迂回しない。
+- リモート管理は管理ポートを直接インターネットへ公開せず、認証済みVPN経路を使用する。
+- 運用ダッシュボードを汎用的なルーター操作シェルにはしない。
 
-## Addressing
+## アドレス設計
 
-| Segment | Example range | Purpose |
+| セグメント | 例示アドレス | 用途 |
 | --- | --- | --- |
-| Main LAN | `192.168.10.0/24` | normal trusted clients |
-| VPN-only LAN | `192.168.20.0/24` | controlled egress through VPN |
-| Tunnel / service | `10.20.0.0/24` | example overlay / service addressing |
-| Public example | `198.51.100.0/24` | RFC 5737 documentation only |
+| メインLAN | `192.168.10.0/24` | 通常の信頼済み端末 |
+| VPN専用LAN | `192.168.20.0/24` | VPN経由だけに制限した外向き通信 |
+| トンネル／サービス | `10.20.0.0/24` | オーバーレイやサービス向けの例示アドレス |
+| 公開用の例 | `198.51.100.0/24` | RFC 5737で定義された文書専用アドレス |

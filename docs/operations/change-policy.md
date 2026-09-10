@@ -1,48 +1,48 @@
-# Change policy
+# 変更ポリシー
 
-この repository は proportional control を採用する。
-process量は、blast radius、reversibility、recovery path、security impact に比例させる。
+このリポジトリでは、変更の影響に応じて統制の強さを変えます。
+工程の重さは、影響範囲、元に戻せるかどうか、復旧経路、セキュリティ上の影響に比例させます。
 
-## Normal workflow
+## 基本の作業フロー
 
-non-trivial change は基本的に次の順序で扱う。
+無視できない変更は、原則として次の順序で扱います。
 
-`Issue -> investigate -> design -> risk / recovery -> human approval -> apply -> validate -> document`
+`Issue -> 調査 -> 設計 -> リスク／復旧確認 -> 人間による承認 -> 適用 -> 検証 -> 文書化`
 
-Merge と Deploy は別actionである。
+リポジトリへのマージと実環境への適用は別の操作です。
 
-## Live change前の最低限
+## 実環境を変更する前の最低限の確認
 
-- exact target
-- intended outcome
-- relevant current state
-- 変更対象と独立した management / recovery path
-- smallest reversible mutation
-- rollback trigger
-- rollback action
-- positive validation
-- 守るべきboundaryのno-regression validation
+- 正確な変更対象
+- 実現したい結果
+- 関連する現在の状態
+- 変更対象とは独立した管理経路または復旧経路
+- できるだけ小さく、元に戻せる変更
+- ロールバックを開始する条件
+- ロールバック手順
+- 正常系の確認方法
+- 守るべき境界に悪影響がないことを確認する方法
 
-## Recovery before cleverness
+## 技術的な美しさより復旧性を優先する
 
-技術的に美しい変更でも、recoveryが不明確なら準備不足である。
+技術的にきれいな変更でも、復旧方法が不明確なら準備不足です。
 
-大規模な一括変更より、観測できて戻せる退屈な一手を優先する。
+大規模な一括変更より、観測できて元に戻せる小さな一手を優先します。
 
-## Evidence labels
+## 根拠の状態ラベル
 
-- `CONFIRMED`: current evidenceあり
-- `PLANNED`: target design
-- `UNKNOWN`: evidence不足
+- `CONFIRMED`: 現在の根拠により確認済み
+- `PLANNED`: 目標状態または設計として計画済み
+- `UNKNOWN`: 根拠不足または不明
 
-実装しやすいからという理由で `UNKNOWN` を事実扱いしない。
+実装しやすいからという理由で `UNKNOWN` を事実として扱いません。
 
-## Review questions
+## レビューで確認すること
 
-- どのfailure modeがあり得るか
-- blast radiusはどこまでか
-- 失敗時にも独立した管理経路は残るか
-- もっと小さいmutationにできないか
-- pressure下でも実行できるrollbackか
-- changed pathを証明するtestは何か
-- protected boundaryのno-regressionを何で確認するか
+- どのような障害パターンがあり得るか
+- 影響範囲はどこまでか
+- 失敗しても独立した管理経路が残るか
+- もっと小さな変更に分けられないか
+- 緊急時でも実行できるロールバック手順か
+- 変更した経路が正しく動くことを何で確認するか
+- 守るべき境界に悪影響がないことを何で確認するか

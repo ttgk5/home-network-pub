@@ -1,65 +1,65 @@
-# AI-assisted workflow
+# AIを組み込んだ作業フロー
 
-## Repositoryをコンテキストにする
+## リポジトリをコンテキストにする
 
-単発プロンプトには、履歴、制約、設計意図、evidenceが不足しがちである。
-そこで repository にそれらを残し、人間とAIが同じcontextを繰り返し参照できるようにする。
+単発のプロンプトだけでは、履歴、制約、設計意図、根拠が不足しがちです。
+そこで、それらをリポジトリに残し、人間とAIが同じコンテキストを繰り返し参照できるようにします。
 
 ```text
-Human intent
+人間の意図
    |
    v
-Issue / constraints
+Issue / 制約
    |
    v
-AI investigation --> code + docs + tests
-   |                     |
-   +------ review <------+ 
-            |
-            v
-      Human decision
-            |
-            v
-      controlled apply
-            |
-            v
-        validation
+AIによる調査 --> コード + 文書 + テスト
+   |                         |
+   +--------- レビュー <-----+
+              |
+              v
+          人間の判断
+              |
+              v
+          制御された適用
+              |
+              v
+             検証
 ```
 
 ## AIに渡すもの
 
-「何を作って」だけではなく、可能なら以下を渡す。
+「何を作って」だけではなく、可能なら以下を渡します。
 
-- current symptom / current state
-- desired outcome
-- known constraints
+- 現在の症状または現状
+- 実現したい結果
+- 分かっている制約
 - 壊してはいけないもの
-- current evidence
-- UNKNOWNな点
-- 調査だけなのか、実装まで許可するのか
+- 現在確認できている根拠
+- `UNKNOWN` として残っている不明点
+- 調査だけを許可するのか、実装まで許可するのか
 
 ## AIから返してほしいもの
 
-次を分離するとレビューしやすい。
+次を分けて出させるとレビューしやすくなります。
 
-1. fact / evidence
-2. assumption / unknown
-3. proposed design
-4. risk / failure mode
-5. implementation
-6. validation
-7. rollback
+1. 事実と根拠
+2. 仮定と不明点
+3. 提案する設計
+4. リスクと障害パターン
+5. 実装内容
+6. 検証方法
+7. ロールバック方法
 
 ## レビューで便利な問い
 
 - 「この変更が失敗したと仮定して、最もありそうな原因を探して」
-- 「Web endpointから任意device commandへ到達する経路がないか確認して」
-- 「repository evidenceで裏付けられていない主張を列挙して」
+- 「Webの入口から任意の機器コマンドへ到達する経路がないか確認して」
+- 「リポジトリ内の根拠で裏付けられていない主張を列挙して」
 - 「安全性を落とさず削れる複雑性を探して」
-- 「Issueのacceptance criteriaと実装・testを比較して」
+- 「Issueの完了条件と実装・テストを比較して」
 
 ## AIを承認者にしない
 
-「AIが安全と言った」はevidenceではない。
+「AIが安全と言った」は根拠ではありません。
 
-また、promptを完全にするためという理由でlive secretをAIへ渡さない。可能なら最初からsecretをrepository / model contextの外に置く設計にする。
+また、プロンプトを完全にするためという理由で実環境の秘密情報をAIへ渡しません。可能なら最初から、秘密情報をリポジトリやモデルのコンテキスト外に置く設計にします。

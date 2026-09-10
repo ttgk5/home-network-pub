@@ -1,18 +1,18 @@
-## Intent
+## 変更の意図
 
-どのIssue / problemを扱う変更か。
+どのIssue／課題を扱う変更か。
 
-## What changed
+## 変更内容
 
-## Risk
+## リスク
 
-## Validation
+## 検証内容
 
-## Rollback / reversibility
+## ロールバック・可逆性
 
-## Public sanitization check
+## 公開前のサニタイズ確認
 
-- [ ] credential / key / tokenなし
-- [ ] real public IP / private public DNSなし
-- [ ] personal / family-site labelなし
-- [ ] live configuration backup / exportなし
+- [ ] 認証情報／鍵／トークンを含んでいない
+- [ ] 実際のグローバルIPアドレス／公開DNS名を含んでいない
+- [ ] 個人・家族・実拠点を特定する名称を含んでいない
+- [ ] 実環境の設定バックアップ／エクスポートを含んでいない
