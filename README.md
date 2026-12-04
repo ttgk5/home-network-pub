@@ -27,6 +27,10 @@
 - [`docs/architecture/topology.md`](docs/architecture/topology.md) — サニタイズ済み構成図
 - [`docs/architecture/security-boundaries.md`](docs/architecture/security-boundaries.md) — 守るべき境界
 - [`docs/operations/change-policy.md`](docs/operations/change-policy.md) — 変更とロールバックの考え方
+- [`docs/operations/monitoring.md`](docs/operations/monitoring.md) — 監視設計（収集と操作の分離、状態モデル）
+- [`docs/operations/wan-probe.md`](docs/operations/wan-probe.md) — WAN計測の設計（2段プローブと計測の落とし穴）
+- [`docs/operations/alerting.md`](docs/operations/alerting.md) — アラート設計（通知の出口を監視対象に依存させない）
+- [`docs/operations/case-link-vs-reachability.md`](docs/operations/case-link-vs-reachability.md) — 運用事例（回線周期断の切り分け）
 - [`cmd/operations-dashboard`](cmd/operations-dashboard) — 動くWAN運用ダッシュボードのデモ
 - [`examples/routeros`](examples/routeros) — 本番投入を想定しないRouterOS設定例
 
